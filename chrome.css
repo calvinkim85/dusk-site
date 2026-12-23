@@ -1,172 +1,81 @@
-/* Dusk for Chrome's page. Tokens, type scale, buttons and the footer come from style.css; this file is the page's
-   own layout: a night band for the comparison, a light page below it, and the night footer. */
-.chrome-page {
-  --moonlight: #e9ecfa;
-  --night-muted: #c2c6e3;
-  --night-line: #464973;
-}
-
-.chrome-page .wrap {
-  max-width: 1240px;
-  padding-inline: clamp(18px, 4vw, 54px);
-}
-
-.chrome-night {
-  background: var(--night);
-  color: var(--moonlight);
-}
-
+/* The comparison uses two aligned captures and one native, keyboard-accessible range. */
 .chrome-page header.top {
+  flex-flow: row wrap;
   align-items: center;
-  flex-direction: row;
-  gap: 14px;
-  min-height: 68px;
+  gap: 0 14px;
 }
 
-.chrome-night .brand {
-  color: #fff;
-}
-
-.chrome-night nav a {
-  color: var(--moonlight);
-}
-
-.chrome-night nav a:active {
-  color: #fff;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .chrome-night nav a:hover {
-    color: #fff;
-    text-decoration: underline;
-  }
-}
-
-.chrome-night a:focus-visible {
-  outline-color: var(--ember);
-}
-
+.chrome-page header.top nav { gap: 0 clamp(12px, 2vw, 28px); }
 .chrome-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  align-items: center;
-  gap: clamp(30px, 5vw, 76px);
-  padding-block: clamp(45px, 7vw, 106px) clamp(48px, 7vw, 92px);
+  padding-block: clamp(40px, 6vw, 84px) var(--section);
+  text-align: center;
 }
 
 .chrome-intro h1 {
-  color: #fff;
-  font-size: clamp(2.9rem, 5.2vw, 4.75rem);
-  line-height: .99;
-  letter-spacing: -.04em;
-  text-wrap: normal;
+  font-size: clamp(2.75rem, 6.25vw, 5.25rem);
+  letter-spacing: -.035em;
+  line-height: 1.02;
 }
 
 .chrome-copy .lede {
-  max-width: 29ch;
-  margin-block: 0 24px;
-  color: var(--moonlight);
-  font-size: clamp(1.0625rem, 2vw, 1.3125rem);
-  line-height: 1.4;
+  max-width: 32em;
+  margin: 0 auto 26px;
+  text-wrap: balance;
+  letter-spacing: -.015em;
 }
 
-.chrome-intro .btn.primary:focus-visible {
-  outline-color: #fff;
+.chrome-note, .chrome-copy .facts {
+  display: inline;
+  color: var(--muted);
+  font-size: var(--fs-fine);
 }
 
-.chrome-copy .facts {
-  color: var(--moonlight);
-}
-
-.chrome-note {
-  margin: 2px 0 0;
-  color: var(--night-muted);
-  font-size: var(--fs-small);
-  line-height: 1.4;
-}
-
-/* Shown to phones only, like the box it leads to (see the last media query). */
-.chrome-phone {
-  display: none;
-  margin: 6px 0 0;
-  font-size: var(--fs-small);
-}
-
-.chrome-phone a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--moonlight);
-}
-
-.chrome-demo {
-  min-width: 0;
-  margin: 0;
-}
-
+.chrome-copy .btn { display: flex; width: fit-content; margin: 0 auto 12px; }
+.chrome-note::before { content: "· "; }
+.chrome-phone { display: none; margin: 4px 0 0; font-size: var(--fs-small); }
+.chrome-phone a { display: inline-flex; align-items: center; min-height: 44px; }
+.chrome-intro .demo-track { margin: clamp(28px, 4vw, 52px) auto 0; max-width: 940px; }
 .chrome-demo-bar {
-  min-height: 54px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 4px 10px 4px 16px;
-  background: #23275a;
-  border: 1px solid var(--night-line);
-  border-radius: 14px 14px 0 0;
+  gap: 6px;
+  min-height: 52px;
+  padding: 4px 8px 4px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
   font-size: var(--fs-small);
-  font-weight: 500;
+  font-weight: 600;
 }
 
-/* The page's name gives way to the two buttons: one line, cut with an ellipsis. */
-.chrome-demo-bar > span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.chrome-controls:not([hidden]) {
-  display: flex;
-  flex: none;
-  gap: 4px;
-}
-
+.chrome-controls:not([hidden]) { display: flex; flex-wrap: wrap; gap: 4px; }
 .chrome-controls button {
-  min-width: 54px;
+  min-width: 56px;
   min-height: 44px;
+  padding: 0 14px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--r-pill);
   background: transparent;
-  color: var(--moonlight);
+  color: var(--ink);
   font: inherit;
   cursor: pointer;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .chrome-controls button:hover {
-    border-color: var(--night-muted);
-  }
+  .chrome-controls button:hover { border-color: var(--muted); }
 }
-
-.chrome-controls button:active {
-  border-color: var(--night-muted);
-}
-
-.chrome-controls button[aria-pressed="true"] {
-  background: var(--moonlight);
-  color: var(--night);
-}
-
-.chrome-controls button:focus-visible {
-  outline: 2px solid var(--ember);
-  outline-offset: 1px;
-}
+.chrome-controls button:active { border-color: var(--muted); }
+.chrome-controls button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.chrome-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .chrome-panes {
   --light: 50%;
   position: relative;
-  border-radius: 0 0 14px 14px;
+  border-radius: 0 0 18px 18px;
+  box-shadow: var(--shot-shadow);
   overflow: hidden;
   background: #181a1b;
 }
@@ -186,6 +95,11 @@
   position: absolute;
   inset: 0;
   clip-path: inset(0 calc(100% - var(--light)) 0 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chrome-demo.is-live .chrome-light-pane { transition: clip-path .5s ease-in-out; }
+  .chrome-demo.is-live.play .chrome-light-pane { transition: clip-path var(--reveal-duration, 2s) ease-in-out; }
 }
 
 /* The native range receives drag, touch and keyboard input across the whole image. */
@@ -216,7 +130,7 @@
 }
 
 .chrome-panes:has(.chrome-range:focus-visible) {
-  outline: 3px solid var(--ember);
+  outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -224,7 +138,8 @@
   position: absolute;
   inset: 0 auto 0 var(--light);
   width: 2px;
-  background: var(--ember);
+  background: #fff;
+  box-shadow: 0 0 0 1px #0003;
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -238,15 +153,14 @@
   width: 44px;
   height: 44px;
   transform: translate(-50%, -50%);
-  border: 2px solid var(--night);
+  border: 1px solid #0002;
   border-radius: 50%;
-  background: linear-gradient(90deg, var(--ember) 50%, var(--moonlight) 50%);
-  color: var(--night);
-  font-size: 1.35rem;
-  font-weight: 600;
-  line-height: 1;
+  background: #fff;
+  color: #171717;
+  box-shadow: 0 2px 12px #0003;
 }
 
+.chrome-demo:has([aria-pressed="true"]) .chrome-divider,
 .chrome-range[hidden] + .chrome-divider span,
 .chrome-drag-hint {
   display: none;
@@ -257,14 +171,15 @@
 }
 
 .chrome-range:focus-visible + .chrome-divider span {
-  box-shadow: 0 0 0 3px var(--night), 0 0 0 6px var(--ember);
+  box-shadow: 0 0 0 3px var(--night), 0 0 0 6px var(--accent);
 }
 
 .chrome-demo figcaption {
-  margin-top: 12px;
-  color: var(--night-muted);
+  margin: 20px auto 0;
+  color: var(--muted);
   font-size: var(--fs-fine);
   line-height: 1.45;
+  text-wrap: balance;
 }
 
 .chrome-demo figcaption a,
@@ -314,9 +229,6 @@
 .chrome-steps li::marker {
   color: var(--mark);
   font-weight: 600;
-}
-
-.chrome-steps li::marker {
   font-size: var(--fs-title);
 }
 
@@ -440,8 +352,8 @@
 }
 
 .chrome-credits {
-  padding-block: 8px 20px;
-  color: var(--night-muted);
+  padding-block: 0 32px;
+  color: var(--muted);
   font-size: var(--fs-small);
 }
 
@@ -455,20 +367,16 @@
 }
 
 .chrome-credits summary:focus-visible {
-  outline-color: var(--ember);
+  outline-color: var(--accent);
 }
 
 @media (max-width: 860px) {
-  .chrome-intro, .chrome-setup-grid, .chrome-faq {
+  .chrome-setup-grid, .chrome-faq {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .chrome-intro {
-    gap: 26px;
-  }
-
   .chrome-popup {
-    justify-self: start;
+    justify-self: center;
   }
 }
 
@@ -483,9 +391,10 @@
     font-size: .875rem;
   }
 
-  .chrome-intro h1 {
-    font-size: clamp(2.35rem, 12vw, 3.5rem);
-  }
+  .chrome-note { display: block; margin: 0; }
+  .chrome-note::before { content: none; }
+  .chrome-controls button { padding-inline: 9px; }
+  .chrome-demo-bar { padding-inline: 12px 4px; }
 
   .chrome-save {
     align-items: stretch;

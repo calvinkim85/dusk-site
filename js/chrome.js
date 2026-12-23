@@ -26,6 +26,24 @@ dark.addEventListener('click', () => {
   showComparison();
 });
 
-showComparison();
+// Follow the scroll preview until the visitor takes control.
+const demo = document.getElementById('dusk-panes');
+if (demo.classList.contains('is-live')) {
+  const follow = () => {
+    range.value = demo.classList.contains('play') ? '0' : '100';
+    showComparison();
+  };
+  const observer = new MutationObserver(follow);
+  observer.observe(demo, { attributes: true, attributeFilter: ['class'] });
+  demo.addEventListener('input', takeControl, { once: true });
+  controls.addEventListener('click', takeControl, { once: true });
+  function takeControl() {
+    observer.disconnect();
+    demo.classList.remove('is-live');
+  }
+  follow();
+} else {
+  showComparison();
+}
 range.hidden = false;
 controls.hidden = false;

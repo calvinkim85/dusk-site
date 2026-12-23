@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#1a1d45">
 <title>Dusk for Chrome | Dark mode for websites</title>
 <meta name="description" content="Give bright websites a dark mode in desktop Chrome. Try Dusk's light and dark comparison, then add Dusk to Chrome for free.">
 <link rel="canonical" href="https://calvinkim85.github.io/dusk-site/chrome.html">
@@ -18,35 +17,35 @@
 <meta property="og:image:alt" content="A headline reading: Your Mac apps and websites. One switch. One click. Below it, a Google Doc and Dusk's switch, light on the left of a dividing line and dark on the right.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
-<link rel="preload" href="fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="chrome.css">
+<script defer src="js/preview.js"></script>
 <script defer src="js/chrome.js"></script>
 <script defer src="js/page-handoff.js"></script>
 </head>
 <body class="chrome-page">
-<div class="chrome-night">
   <header class="top wrap">
     <a class="brand" href="./"><img src="img/icon.png" width="32" height="32" alt="">Dusk</a>
     <nav aria-label="Main navigation">
-      <a href="#setup">Set up</a>
+      <a href="#setup">Setup</a>
       <a href="chrome-help.html">Help</a>
-      <a href="./#mac">Dusk for Mac</a>
+      <a href="./#mac">For Mac</a>
     </nav>
   </header>
 
   <main>
     <div class="chrome-intro wrap">
       <div class="chrome-copy">
-        <h1>Dark browser.<br>Bright page?</h1>
-        <p class="lede">Dusk for Chrome darkens supported websites that stay light, with a choice for each site.</p>
-        <a class="btn primary" href="https://chromewebstore.google.com/detail/gbbmlagopacnaolgpffnemcipoieheba">Add to Chrome</a>
+        <h1>Dark mode for the web.</h1>
+        <p class="lede">Dusk for Chrome darkens bright pages like Google Docs. Choose a look for each site or let it follow your computer.</p>
+        <a class="btn primary" href="https://chromewebstore.google.com/detail/gbbmlagopacnaolgpffnemcipoieheba"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9.1M8.5 14 4 6.2m11.5 7.8L11 21.9"/></svg>Add to Chrome</a>
         <p class="facts" data-facts="chrome">Free · Version 0.3.1</p>
-        <p class="chrome-note">For Chrome on a computer. No account. No analytics.</p>
-        <p class="chrome-phone"><a href="#save-for-desktop" data-share-page>On a phone? Send this page to your computer</a></p>
+        <p class="chrome-note">Desktop Chrome · No account or analytics</p>
+        <p class="chrome-phone"><a href="#save-for-desktop" data-share-page>Send this page to your computer</a></p>
       </div>
 
-      <figure class="chrome-demo">
+      <div class="demo-track">
+      <figure class="chrome-demo" id="dusk-panes">
         <div class="chrome-demo-bar">
           <span>Wikipedia</span>
           <div class="chrome-controls" id="chrome-controls" role="group" aria-label="Show the whole page in light or dark" hidden>
@@ -64,22 +63,23 @@
             <img src="img/hero-wiki-light.webp" width="1420" height="757" alt="The same article on its original white background, with the same valley photo." fetchpriority="high" draggable="false">
           </picture>
           <input class="chrome-range" id="chrome-range" type="range" min="0" max="100" step="1" value="50" aria-label="Compare light and dark page appearance" aria-describedby="chrome-comparison-note" hidden>
-          <span class="chrome-divider" aria-hidden="true"><span>‹ ›</span></span>
+          <span class="chrome-divider" aria-hidden="true"><span><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5-5 5 5 5m8-10 5 5-5 5"/></svg></span></span>
         </div>
         <figcaption id="chrome-comparison-note">
-          <span class="chrome-drag-hint">Drag to compare or choose Light or Dark.</span>
-          A Wikipedia article, captured with Dusk for Chrome 0.2.5, an earlier version. <a href="#credits">Screenshot credits</a>
+          <span class="chrome-drag-hint">Drag to compare or select a mode.</span>
+          Captured with an earlier version of Dusk for Chrome (0.2.5). <a href="#credits">Screenshot credits</a>
         </figcaption>
       </figure>
+  </div>
     </div>
 
     <div class="chrome-content">
       <section class="chrome-setup" id="setup" aria-labelledby="setup-title">
         <div class="wrap chrome-setup-grid">
           <div>
-            <h2 id="setup-title">Set up in two steps</h2>
+            <h2 id="setup-title">Two steps to set up.</h2>
             <ol class="chrome-steps">
-              <li><div><h3>Add and pin Dusk</h3><p>Add Dusk from the Chrome Web Store. Open Chrome’s Extensions menu (the puzzle piece) and pin Dusk.</p></div></li>
+              <li><div><h3>Add and pin Dusk</h3><p>Install Dusk from the Chrome Web Store, then pin it in Chrome’s Extensions menu.</p></div></li>
               <li><div><h3>Choose how pages go dark</h3><p>Open Dusk in the toolbar. Choose <strong>Always dark</strong> or <strong>Follow system</strong>. To follow your computer, set Chrome’s <strong>Appearance</strong> mode to <strong>Device</strong>.</p></div></li>
             </ol>
           </div>
@@ -88,14 +88,14 @@
               <source media="(prefers-color-scheme: dark)" srcset="img/popup-dark.webp">
               <img src="img/popup-light.webp" width="736" height="500" alt="Dusk’s popup from version 0.2.5, showing website appearance, choices for the current site and the Restore this website button." loading="lazy">
             </picture>
-            <figcaption>The popup from Dusk for Chrome 0.2.5, an earlier version, shown with sample data. The current popup adds Scheduled.</figcaption>
+            <figcaption>Version 0.2.5 with sample data. The current popup also includes Scheduled.</figcaption>
           </figure>
         </div>
       </section>
 
       <div class="wrap chrome-lower">
         <section class="chrome-faq" aria-labelledby="faq-title">
-          <h2 id="faq-title">A few things to know</h2>
+          <h2 id="faq-title">Common questions</h2>
           <div>
             <details>
               <summary>Can I leave one site alone?</summary>
@@ -124,7 +124,7 @@
           <section class="chrome-save" aria-labelledby="save-title">
             <div>
               <h2 id="save-title">Reading on your phone?</h2>
-              <p>Dusk for Chrome installs in Chrome on a computer, not on a phone. Send this page to yourself, or search for <strong>Dusk for Chrome: Automatic Dark Mode</strong> in the Chrome Web Store on your computer.</p>
+              <p>Send this page to your computer to install Dusk in desktop Chrome.</p>
             </div>
             <div class="page-handoff" data-page-handoff>
               <button class="btn ghost" type="button" data-copy-page hidden>Copy this page link</button>
@@ -143,7 +143,6 @@
       <p><a href="https://en.wikipedia.org/wiki/Dusk">“Dusk” article</a> by Wikipedia contributors. <a href="https://commons.wikimedia.org/wiki/File:Landers_in_the_Mojave_Desert_at_dusk,_looking_west_from_Joshua_Tree,_California_USA.jpg">Landers at dusk photo</a> by Jessie Eastland. The cropped and recolored captures are under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
     </details>
   </div>
-</div>
 <footer class="site-footer on-night">
   <div class="wrap">
     <nav class="foot-grid" aria-label="Footer">

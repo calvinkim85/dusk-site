@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a1d45" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
 <title>Dusk: one switch for your Mac apps and websites</title>
 <meta name="description" content="Dusk is one switch for light and dark. Dusk for Mac changes your Mac and the apps that follow it, from the menu bar. Dusk for Chrome darkens websites that have no dark mode and keeps photos in their own colors. Free, with no account.">
 <link rel="canonical" href="https://calvinkim85.github.io/dusk-site/">
@@ -19,111 +19,93 @@
 <meta property="og:image:alt" content="A headline reading: Your Mac apps and websites. One switch. One click. Below it, a Google Doc and Dusk's switch, light on the left of a dividing line and dark on the right.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
-<link rel="preload" href="fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/horizon.svg" as="image">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="home.css">
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.classList.add('sweep');setTimeout(function(){document.documentElement.classList.remove('sweep')},1500)}</script>
 </head>
 <body class="home">
-<header class="top">
-  <a class="brand" href="./"><img src="img/icon.png" width="32" height="32" alt=""><span>Dusk</span></a>
-  <nav aria-label="Main navigation"><a href="#how">How it works</a><a class="nav-wide" href="#does">What it does</a><a class="nav-narrow" href="#privacy">Privacy</a><a class="nav-chrome" href="chrome.html">Dusk for Chrome</a><a href="#editions">Downloads</a></nav>
+<header class="top wrap">
+  <a class="brand" href="./"><img src="img/icon.png" width="32" height="32" alt="">Dusk</a>
+  <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#editions">Downloads</a><a href="chrome-help.html#contact">Support</a></nav>
 </header>
-
 <main>
-  <div class="dusk" id="dusk">
-    <div class="dusk-sky"></div>
-
-    <div class="dusk-copy">
-      <h1 class="couplet"><span class="q blend">Your Mac apps<br> and websites.</span> <span class="a blend">One switch.<br> One click.</span></h1>
-      <p class="lede blend">Switch your Mac and apps like Notes. Add Dusk for Chrome to darken websites like Google Docs.</p>
-      <div class="hero-get">
-        <p class="get"><a class="add" href="https://github.com/calvinkim85/dusk-site/releases/download/v1.0.5/Dusk-1.0.5.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0-4.5-4.5M12 14.5l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Mac</a><span class="get-note blend">Direct download · Free</span></p>
-        <p class="get"><a class="add" href="https://chromewebstore.google.com/detail/gbbmlagopacnaolgpffnemcipoieheba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Add to Chrome</a><span class="get-note blend">Chrome Web Store · Free</span></p>
-      </div>
-      <p class="phone-handoff blend"><a href="#chrome-desktop" data-share-page>On a phone? Send this page to your computer</a></p>
+  <div class="intro wrap">
+    <h1>Dark mode, in sync.</h1>
+    <p>One switch for your Mac apps and the websites you use in Chrome.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/calvinkim85/dusk-site/releases/download/v1.0.5/Dusk-1.0.5.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 12.7c0-2.9 2.4-4.3 2.5-4.4-1.4-2-3.6-2.3-4.3-2.3-1.8-.2-3.5 1-4.4 1-.9 0-2.3-1-3.8-1-2 0-3.9 1.2-5 3-2.1 3.7-.5 9.1 1.5 12 1 1.4 2.1 2.9 3.6 2.9 1.4-.1 2-1 3.8-1 1.7 0 2.2 1 3.8.9 1.6 0 2.5-1.4 3.5-2.8 1.1-1.6 1.6-3.2 1.6-3.3-.1 0-2.8-1.1-2.8-5M14.4 4.1c.8-1 1.4-2.4 1.3-3.9-1.3.1-2.9.9-3.8 1.9-.8.9-1.5 2.4-1.3 3.8 1.4.1 2.9-.7 3.8-1.8"/></svg>Download for Mac</a>
+      <a class="btn ghost" href="https://chromewebstore.google.com/detail/gbbmlagopacnaolgpffnemcipoieheba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10.3"/><circle cx="12" cy="12" r="4.5"/><path d="M12 7.5h9.2M8.1 14.25 3.6 6.4m12.3 7.85-4.6 8"/></svg>Add to Chrome</a>
     </div>
-
-    <figure class="compare">
-      <div class="compare-head">
-        <span class="side blend" data-x="100">Light</span>
-        <fieldset class="sites">
-          <legend class="vh">Example page</legend>
-          <label><input type="radio" name="site" id="site-docs" checked>Google Docs</label>
-          <label><input type="radio" name="site" id="site-wiki">Wikipedia</label>
-          <label><input type="radio" name="site" id="site-so">Stack Overflow</label>
-        </fieldset>
-        <span class="side side-dark blend" data-x="0">Dark</span>
-      </div>
-
-      <div class="panes" id="dusk-panes">
-        <div class="layer">
-          <picture class="s-docs"><source media="(min-width: 761px)" srcset="img/hero-docs-light.webp"><img src="img/hero-docs-light-s.webp" width="800" height="833" alt="A Google Doc as a white page." fetchpriority="high" draggable="false"></picture>
-          <picture class="s-wiki"><source media="(min-width: 761px)" srcset="img/hero-wiki-light.webp"><img src="img/hero-wiki-light-s.webp" width="800" height="833" alt="A Wikipedia article as a white page with a night photo." loading="lazy" fetchpriority="low" draggable="false"></picture>
-          <picture class="s-so"><source media="(min-width: 761px)" srcset="img/hero-so-light.webp"><img src="img/hero-so-light-s.webp" width="800" height="833" alt="A Stack Overflow question as a white page with a pale code block." loading="lazy" fetchpriority="low" draggable="false"></picture>
-          <img class="panel" src="img/switch-panel-light.webp" width="960" height="344" alt="Dusk for Mac's switch, set to Light." draggable="false">
-        </div>
-        <div class="layer layer-night">
-          <picture class="s-docs"><source media="(min-width: 761px)" srcset="img/hero-docs-dark.webp"><img src="img/hero-docs-dark-s.webp" width="800" height="833" alt="The same Google Doc with Dusk: black paper and white text." fetchpriority="high" draggable="false"></picture>
-          <picture class="s-wiki"><source media="(min-width: 761px)" srcset="img/hero-wiki-dark.webp"><img src="img/hero-wiki-dark-s.webp" width="800" height="833" alt="The same article with Dusk: a dark page and light text, with the photo in its own colors." loading="lazy" fetchpriority="low" draggable="false"></picture>
-          <picture class="s-so"><source media="(min-width: 761px)" srcset="img/hero-so-dark.webp"><img src="img/hero-so-dark-s.webp" width="800" height="833" alt="The same question with Dusk: a dark page with a dark code block." loading="lazy" fetchpriority="low" draggable="false"></picture>
-          <img class="panel" src="img/switch-panel-dark.webp" width="960" height="344" alt="The same switch, set to Dark." draggable="false">
-        </div>
-      </div>
-
-      <figcaption class="blend"><span class="drag-hint">Drag the line, or press Light or Dark. </span>The websites are real captures made with Dusk for Chrome 0.2.5, an earlier version. Wikipedia and Stack Overflow have dark modes you can turn on yourself, but they stay white when your Mac goes dark. The switch is Dusk for Mac's own, drawn from the app's code. Some pages stay partly light and some apps have one fixed look: see <a href="#honest">what Dusk cannot do</a>.</figcaption>
-    </figure>
-
-    <input class="range" id="dusk-range" type="range" min="0" max="100" step="1" value="50" aria-label="Compare the page in Light and in Dark">
-    <div class="line"></div>
-    <div class="knob" id="dusk-knob"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd97c"/><stop offset="1" stop-color="#fdbc59"/></linearGradient><linearGradient id="moon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ecfa"/><stop offset="1" stop-color="#d2d8f2"/></linearGradient></defs><circle cx="30" cy="30" r="30" fill="#1a1d45"/><path d="M30 3.5a26.5 26.5 0 0 0 0 53z" fill="url(#sun)"/><path d="M30 3.5a26.5 26.5 0 0 1 0 53z" fill="url(#moon)"/><path d="M21 21l-9 9 9 9M39 21l9 9-9 9" fill="none" stroke="#1a1d45" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <a class="store-link" href="https://apps.apple.com/app/id6815007221">Also on the Mac App Store <span aria-hidden="true">↗</span></a>
+    <a class="phone" href="#chrome-desktop" data-share-page>Send to your computer</a>
   </div>
-
-  <section id="why" class="band-tint" aria-labelledby="why-title">
-    <div class="wrap">
-      <h2 id="why-title">From Notes to Google Docs</h2>
-      <p class="section-lede">Dusk for Mac changes your Mac and apps that follow its appearance. Add Dusk for Chrome for websites. To use them together, choose <strong>Device</strong> in Chrome and <strong>Follow system</strong> in Dusk for Chrome.</p>
-      <figure class="connect" id="connect" data-mode="dark">
-        <div class="connect-hub">
-          <p class="connect-name">Dusk for Mac</p>
-          <div class="connect-switch" role="group" aria-label="Show the illustration in">
-            <button type="button" data-set="light" aria-pressed="false">Light</button><button type="button" data-set="dark" aria-pressed="true">Dark</button>
-          </div>
-          <p class="connect-sub">changes your Mac’s appearance</p>
-        </div>
-        <svg class="connect-wires" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-          <path class="wire-base" d="M500 0V50M500 50H250V100M500 50H750V100"/>
-          <path class="wire" d="M500 0V50H250V100" pathLength="1"/>
-          <path class="wire" d="M500 0V50H750V100" pathLength="1"/>
-        </svg>
-        <div class="connect-ends">
-          <div class="connect-end">
-            <p class="connect-kind">Mac apps that follow your Mac</p>
-            <div class="mini mini-notes" aria-hidden="true">
-              <div class="mini-bar"><i></i><i></i><i></i><b>Notes</b></div>
-              <div class="mini-body"><div class="mini-side"><span></span><span></span><span></span></div><div class="mini-text"><span class="t"></span><span></span><span></span><span class="s"></span></div></div>
-            </div>
-            <p class="connect-say">Notes, a Mac app</p>
-          </div>
-          <div class="connect-end">
-            <p class="connect-kind">Websites in Chrome, with Dusk for Chrome</p>
-            <div class="mini mini-docs" aria-hidden="true">
-              <div class="mini-bar"><i></i><i></i><i></i><b>Google Docs</b></div>
-              <div class="mini-body"><div class="mini-page"><span class="t"></span><span></span><span></span><span class="s"></span></div></div>
-            </div>
-            <p class="connect-say">Google Docs, a website</p>
-          </div>
-        </div>
-        <figcaption>An illustration of apps and websites following the same appearance, not a screenshot. Results vary by app and site: see <a href="#honest">what Dusk cannot do</a>.</figcaption>
-      </figure>
+  <div class="compare demo-track">
+  <figure>
+    <div id="dusk-panes" class="panes" role="img" aria-label="Illustration of Dusk switching a Google Docs travel journal and a Notes packing list from light to dark together.">
+      <svg class="art-defs" aria-hidden="true" width="0" height="0">
+        <defs>
+          <g id="traffic"><circle r="6" fill="#ff6058"/><circle cx="20" r="6" fill="#ffbe38"/><circle cx="40" r="6" fill="#28c841"/></g>
+          <g id="desk" font-family="-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" fill="currentColor">
+            <path fill="var(--bar)" d="M0 0h1200v35H0z"/>
+            <g font-size="15"><text x="27" y="23" font-weight="700">Chrome</text><text x="104" y="23" word-spacing="12">File Edit View History Bookmarks</text>
+              <text x="1168" y="23" text-anchor="end" font-weight="500">Fri 6:42 PM</text></g>
+            <circle cx="925" cy="17.5" r="9" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M925 9a8.5 8.5 0 0 0 0 17Z"/>
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M963 14q10-9 20 0m-16 4q6-5 12 0m-8 4q2-2 4 0"/><rect x="1004" y="11" width="26" height="13" rx="3"/><path d="M1033 16v3"/></g><rect x="1007" y="14" width="20" height="7" rx="1"/>
+            <g transform="translate(78 105)" class="paper">
+              <rect width="390" height="381" rx="19" fill="var(--paper)"/>
+              <use href="#traffic" x="24" y="24"/>
+              <g fill="none" stroke="var(--sub)" stroke-width="2" stroke-linecap="round"><rect x="286" y="16" width="16" height="16" rx="4"/><path d="m293 25 11-11m41 9v-8m-4 4 4-4 4 4m-10 3h-2v10h16V22h-2"/></g>
+              <text x="32" y="94" font-size="30" font-weight="700" letter-spacing="-.8">Weekend away</text>
+              <g font-size="20"><text x="32" y="133" fill="var(--sub)">Packing list</text>
+              <text x="67" y="183">Camera and film</text><text x="67" y="225">Trail map</text><text x="67" y="267">Rain jacket</text><text x="67" y="309">Coffee beans</text></g>
+              <g fill="#efa916"><circle cx="43" cy="176" r="11"/><circle cx="43" cy="218" r="11"/></g>
+              <path d="m38 176 4 4 7-8m-11 46 4 4 7-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g stroke="var(--sub)" fill="none" stroke-width="1.5"><circle cx="43" cy="260" r="10"/><circle cx="43" cy="302" r="10"/></g>
+            </g>
+            <g transform="translate(387 233)" class="paper">
+              <rect width="704" height="366" rx="18" fill="var(--chrome)"/>
+              <use href="#traffic" x="24" y="24"/>
+              <path d="M89 46V22Q89 10 101 10H324Q336 10 336 22V46Z" fill="var(--paper)"/>
+              <rect x="106" y="18" width="14" height="18" rx="2" fill="#4285f4"/><path stroke="white" d="M109 25h8m-8 4h8m-8 4h5"/>
+              <text x="130" y="33" font-size="15">Big Sur – Google Docs</text><text x="310" y="32" font-size="15">×</text><text x="355" y="34" font-size="21">+</text>
+              <rect y="44" width="704" height="54" fill="var(--paper)"/>
+              <path d="m28 65-7 7 7 7m-7-7h16m20-7 7 7-7 7m7-7H48m55-3a8 8 0 1 0-1 7m1-13v6h-6" fill="none" stroke="var(--sub)" stroke-width="2"/>
+              <rect x="122" y="55" width="529" height="32" rx="16" fill="var(--chrome)"/><text x="145" y="76" font-size="15" fill="var(--sub)">docs.google.com</text>
+              <circle cx="675" cy="71" r="13" fill="#6676bc"/><text x="675" y="76" text-anchor="middle" fill="white" font-size="13">S</text>
+              <path d="M1 99H703" stroke="var(--line)"/>
+              <path d="M44 118H660V366H44Z" stroke="var(--line)" fill="var(--paper)"/>
+              <text x="94" y="182" font-size="34" font-family="Georgia,serif" letter-spacing="-.6">A weekend in Big Sur</text>
+              <g font-size="18"><text x="94" y="225">Friday, 6:42 pm</text><text x="94" y="267" fill="var(--sub)">We caught the last light just as the fog rolled in.</text><text x="94" y="296" fill="var(--sub)">Below us, the coast disappeared into the Pacific.<tspan fill="#4388ff">│</tspan></text></g>
+            </g>
+          </g>
+        </defs>
+      </svg>
+      <div class="layer layer-day"><svg viewBox="0 0 1200 640"><use href="#desk"/></svg><img class="panel" alt="" src="img/switch-panel-light.webp"></div>
+      <div class="layer layer-night"><svg viewBox="0 0 1200 640"><use href="#desk"/></svg><img class="panel" alt="" src="img/switch-panel-dark.webp"></div>
     </div>
-  </section>
-
-  <section id="editions" aria-labelledby="editions-title">
-    <div class="wrap">
-      <h2 id="editions-title">Get Dusk</h2>
-      <p class="section-lede">Dusk comes in two parts. Use either one, or both together.</p>
-      <div id="chrome-desktop" class="handoff-slot">
+    <figcaption>Notes and Google Docs with Dusk for Mac and Chrome. <span>Illustration.</span></figcaption>
+  </figure>
+  </div>
+  <section id="why" class="wrap overview" aria-labelledby="does">
+    <h2 id="does">From Notes to Google Docs.</h2>
+    <p class="lede">Set your Mac to Dark at sunset. With the Chrome extension, websites can follow along, even when they don’t have a dark mode of their own.</p>
+    <div id="editions">
+      <article id="mac">
+        <h3>Dusk for Mac</h3>
+        <p>Choose Light, Dark or Auto from your menu bar. Apps that follow your Mac change with it.</p>
+        <p class="facts" data-facts="mac">Free · 1.0.5 · 4.9 MB · macOS 14 or later</p>
+        <a href="https://github.com/calvinkim85/dusk-site/releases/download/v1.0.5/Dusk-1.0.5.dmg">Download for Mac <span aria-hidden="true">↓</span></a>
+        <a href="mac-app-store.html">Explore the App Store edition <span aria-hidden="true">›</span></a>
+      </article>
+      <article id="chrome">
+        <h3>Dusk for Chrome</h3>
+        <p>Follow your computer’s appearance or set a look for each site. The extension also works on its own.</p>
+        <p class="facts" data-facts="chrome">Free · Version 0.3.1</p>
+        <a href="https://chromewebstore.google.com/detail/gbbmlagopacnaolgpffnemcipoieheba">Add to Chrome <span aria-hidden="true">↗</span></a>
+        <a href="chrome.html">See the extension in action <span aria-hidden="true">›</span></a>
+      </article>
+    </div>
+    <div id="chrome-desktop" class="handoff-slot">
         <div class="handoff">
           <div>
             <h3>Continue on your computer</h3>
@@ -136,136 +118,23 @@
           </div>
         </div>
       </div>
-      <div class="editions">
-        <div class="edition" id="mac">
-          <h3>Dusk for Mac</h3>
-          <p>Switch your Mac between Light and Dark from the menu bar, or let Auto follow sunset and sunrise or the hours you choose. Apps that follow your Mac change with it.</p>
-          <p class="edition-action"><a class="btn primary" href="https://github.com/calvinkim85/dusk-site/releases/download/v1.0.5/Dusk-1.0.5.dmg">Download for Mac</a></p>
-          <p class="facts" data-facts="mac">Free · 1.0.5 · 4.9 MB · macOS 14 or later</p>
-          <p class="edition-status">Direct download for Apple silicon and Intel Macs. Mac App Store edition: coming.</p>
-        </div>
-        <div class="edition" id="chrome">
-          <h3>Dusk for Chrome</h3>
-          <p>Darken websites that stay light, and choose a look for each site. The extension works on its own, in Chrome on a computer.</p>
-          <p class="edition-action"><a class="btn primary" href="https://chromewebstore.google.com/detail/gbbmlagopacnaolgpffnemcipoieheba">Add to Chrome</a></p>
-          <p class="facts" data-facts="chrome">Free · Version 0.3.1</p>
-          <p class="edition-status">On the Chrome Web Store. <a href="chrome.html">More about Dusk for Chrome</a></p>
-        </div>
-      </div>
-    </div>
   </section>
-
-
-  <section id="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <h2 id="how-title">How it works</h2>
-      <ol class="steps">
-        <li><h3>Install Dusk for Mac</h3><p>Download Dusk and open it. It lives in your menu bar, and a short checklist covers apps that need a one-time setting. The first switch may ask to control System Events.</p><p class="step-note">The Mac App Store edition, coming later, is set up with two Apple Shortcuts instead. <a href="mac-app-store.html#setup">How that setup works</a></p></li>
-        <li><h3>Add Dusk for Chrome</h3><p>Pin Dusk in Chrome’s Extensions menu and choose <strong>Follow system</strong> or <strong>Always dark</strong>. To follow your Mac, keep Settings → Appearance → Mode on Device in Chrome.</p></li>
-        <li><h3>Press Light or Dark</h3><p>After setup, switch your Mac and the apps and websites that follow it. Or choose Auto and set the hours you want your Mac to go dark.</p></li>
-      </ol>
-      <p class="aside">Only want websites? Dusk for Chrome works by itself, without the Mac app, and its popup can keep pages dark while your computer is light. <a href="chrome-help.html">Chrome help</a> covers the rest.</p>
-    </div>
-  </section>
-
-  <section id="does" aria-labelledby="does-title">
-    <div class="wrap">
-      <h2 id="does-title">What it does</h2>
-      <div class="does">
-        <div class="feature-pair">
-        <div class="feature">
-          <div class="feature-text">
-            <h3>Switch from the menu bar</h3>
-            <p>The direct-download edition offers a checklist for apps that need a one-time setting. Keep an app dark or light where it allows it. Dusk reopens an app only with your permission.</p>
-          </div>
-          <figure class="shot">
-            <div class="shot-box"><img src="img/switch-dark.png" width="960" height="505" alt="The direct-download Dusk for Mac window: a Light, Dark and Auto switch, set to follow sunset and sunrise." loading="lazy"></div>
-            <figcaption>Dusk for Mac, direct-download edition. Captured in September 2026 from a build earlier than 1.0.5.</figcaption>
-          </figure>
-        </div>
-        <div class="feature">
-          <div class="feature-text">
-            <h3>Websites that stay light</h3>
-            <p>Google Docs and Sheets go dark with the page, and so do long articles, shopping pages and web apps. Menus, hover highlights and focused fields stay readable. A site that already shows the look you asked for keeps its own theme.</p>
-          </div>
-          <figure class="shot">
-            <div class="shot-box"><img src="img/code-dark.webp" width="906" height="580" alt="A Stack Overflow code block on a darkened page, with light text." loading="lazy"></div>
-            <figcaption>A Stack Overflow answer, darkened by Dusk for Chrome 0.2.5.</figcaption>
-          </figure>
-        </div>
-        </div>
-        <div class="feature">
-          <div class="feature-text">
-            <h3>Photos keep their colors</h3>
-            <p>Dusk changes a page's gray surfaces and its text, not your pictures. Photos and video keep their own colors, though some images or embeds may still look wrong. A picture placed inside a Google Doc changes with the paper.</p>
-          </div>
-          <figure class="shot">
-            <div class="photo"><img src="img/photo-light.webp" width="1044" height="312" alt="A Wikipedia page split by a line: white on the left, dark on the right, with its night photo the same on both sides." loading="lazy"><img src="img/photo-dark.webp" width="1044" height="312" alt="" loading="lazy"></div>
-            <figcaption>A Wikipedia article with Dusk for Chrome 0.2.5: as published left of the line, darkened right of it.</figcaption>
-          </figure>
-        </div>
-        <div class="feature">
-          <div class="feature-text">
-            <h3>Your choice, site by site</h3>
-            <p>In the popup, choose Follow, Dark, Light or Off for the site you are on. If a page looks wrong, Restore this website puts it back, with an Undo.</p>
-            <p>It works the other way too: when you switch to light, Dusk can lighten many dark-only sites.</p>
-          </div>
-          <figure class="shot popup-shot">
-            <picture><source media="(prefers-color-scheme: dark)" srcset="img/popup-dark.webp"><img src="img/popup-light.webp" width="736" height="500" alt="Dusk's popup from version 0.2.5, showing the choices Follow, Dark, Light and Off for docs.google.com, and a button labeled Restore this website." loading="lazy"></picture>
-            <figcaption>The popup from Dusk for Chrome 0.2.5, an earlier version, shown with sample data. The current popup adds Scheduled.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="honest" class="band-tint" aria-labelledby="honest-title">
-    <div class="wrap">
-      <h2 id="honest-title">What Dusk cannot do</h2>
-      <div class="limits">
-        <div>
-          <h3>On a Mac</h3>
-          <ul>
-            <li>Some apps, such as Calculator or Minecraft, have one fixed look. Nothing can change that, and Dusk says so.</li>
-            <li>A few apps have their own theme setting fixed to Light or Dark. They need a one-time change to System inside the app, and Dusk's checklist shows where.</li>
-            <li>A few apps only read their look when they open, so they must reopen to change. Dusk does that only with your permission, app by app.</li>
-            <li>macOS does not let one standard Mac app stay dark while the rest is light. Dusk can keep such an app light, but not dark.</li>
-            <li>When you choose to keep an app light, the direct-download edition adds or removes a standard macOS preference for that app. Separately, optional sync changes one documented theme value in supported apps' settings files and keeps a backup.</li>
-            <li>The App Store edition is not released yet, so the download on this page is the direct-download edition.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>In Chrome</h3>
-          <ul>
-            <li>To follow your Mac, Chrome's Settings → Appearance → Mode must be Device. If it is Light or Dark, websites get that, whatever your computer shows.</li>
-            <li>Colored areas, such as a brand's banner or a colored page background, keep their color, so some pages stay partly light in dark mode.</li>
-            <li>In light mode, photo-heavy pages, such as streaming and game landing pages, may stay mostly dark, because Dusk keeps pictures as they are.</li>
-            <li>Some chart lines drawn in SVG, and outlines drawn as shadows, are not recolored, so a dark line can stay dark on a darkened page.</li>
-            <li>Chrome's own pages, such as settings and the Chrome Web Store, cannot be changed by any extension. PDFs and images opened in Chrome's own viewer are left as they are.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="privacy" class="band-night" aria-labelledby="privacy-title">
-    <div class="wrap private">
-      <h2 id="privacy-title">No account. No analytics.</h2>
-      <div>
-        <ul>
-          <li>Dusk for Mac keeps your settings on your Mac. The direct-download edition can check its update feed; you can turn automatic checks off.</li>
-          <li>The direct-download edition's first switch may ask to control System Events, which it uses for the system appearance switch.</li>
-          <li>Dusk for Chrome processes appearance locally and may re-fetch a page's images to inspect their colors, without cookies or a referrer. The image's host sees a normal request, including your IP address and the page's site. If a picture inside an embedded element fails to load, Dusk may load it once more from the page, as the page itself would.</li>
-          <li>Its settings and remembered sites stay in this Chrome profile on this computer. Nothing is sent to Dusk automatically; optional support reports reach us only if you send the email.</li>
-          <li>Chrome's install prompt says Dusk can read and change your data on websites, because it recolors pages as they load. It does not collect or store page text, form data, cookies or credentials.</li>
-          <li>Automatic detection does not remember visits in Incognito windows. Settings you explicitly save in the popup may remain in Chrome.</li>
-        </ul>
-        <p class="policies">Read the <a href="privacy.html">direct-download and Chrome privacy policy</a>, or the <a href="mac-app-store-privacy.html">App Store edition's policy</a>.</p>
-      </div>
-    </div>
+  <section id="how" class="wrap faq" aria-labelledby="help-title">
+    <h2 id="help-title">How it works</h2>
+    <details><summary>How do I switch apps and websites together?</summary>
+      <p>Open Dusk for Mac and add Dusk for Chrome. In Chrome, set Appearance → Mode to <strong>Device</strong>. In the extension, choose <strong>Follow system</strong>. Now choose Light or Dark in the Mac menu bar, or use Auto for a schedule.</p>
+      <p>The direct download may ask to control System Events to switch appearance. The <a href="mac-app-store.html#setup">Mac App Store edition</a> uses two Apple Shortcuts instead. Install just one Mac edition.</p>
+    </details>
+    <details id="honest"><summary>Which apps and pages can change?</summary>
+      <p>Apps like Notes follow macOS. Other apps may need their theme set to System or a restart. Fixed themes, Chrome settings, the Chrome Web Store and Chrome’s built-in PDF viewer stay as they are.</p>
+      <p>Dusk tries to keep photos and video in their original colors. Some colorful pages stay partly light, and images inside Google Docs can change with the paper. <a href="chrome-help.html">Get help with a site</a></p>
+    </details>
+    <details id="privacy"><summary>What stays on my device?</summary>
+      <p>Your settings and site preferences stay on your computer. No account or analytics. Automatic detection does not remember visits in Incognito. The Chrome extension may re-fetch images to check colors, so image hosts can receive another request.</p>
+      <p>The direct Mac download can check for updates. Optional support reports only reach us if you send them. Read the <a href="privacy.html">Mac and Chrome privacy policy</a> or the <a href="mac-app-store-privacy.html">App Store privacy policy</a>.</p>
+    </details>
   </section>
 </main>
-
 <footer class="site-footer on-night">
   <div class="wrap">
     <nav class="foot-grid" aria-label="Footer">
@@ -301,8 +170,7 @@
     <p class="foot-legal">Apple, Mac, macOS and App Store are trademarks of Apple Inc. Google, Chrome and Google Docs are trademarks of Google LLC. The websites shown are examples, and their names are trademarks of their owners. Dusk is not affiliated with, endorsed by or sponsored by any of them.</p>
   </div>
 </footer>
-<script defer src="js/slider.js"></script>
-<script defer src="js/connect.js"></script>
+<script defer src="js/preview.js"></script>
 <script defer src="js/page-handoff.js"></script>
 </body>
 </html>
