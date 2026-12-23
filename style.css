@@ -36,6 +36,12 @@ body { margin: 0; background: var(--bg); color: var(--ink);
 @media (prefers-reduced-motion: no-preference) {
   .demo-track > figure { position: sticky; top: var(--pin-top, auto); }
   .demo-track::after { content: ""; display: block; height: var(--travel, 0px); }
+  .demo-track.holding::after { height: calc(var(--travel) + var(--scene-height)); }
+  .demo-track.holding::before { content: ""; position: fixed; inset: 0; z-index: 1; background: var(--bg); }
+  .demo-track.holding > figure {
+    position: fixed; inset-inline: 0; width: var(--scene-width); margin-inline: auto;
+    z-index: 2;
+  }
 }
 .wrap { max-width: 1154px; margin: 0 auto; padding-inline: 22px; }
 img { max-width: 100%; }
